@@ -152,7 +152,7 @@ class ConsumerViewModel(configBroker: ConfigBroker) : ViewModel() {
 
                 recordValue = formatValueAs(recordValueFormatStrategy, recordUnformattedValue).orEmpty()
                 recordKey = formatValueAs(recordKeyFormatStrategy, recordUnformattedKey).orEmpty()
-                recordHeaders = record.headers.joinToString("\n") { (key, value) -> "$key=$value" }
+                recordHeaders = record.headers.joinToString("\n") { [key, value] -> "$key=$value" }
                 recordTopic = record.topic
                 recordPartition = record.partition.toString()
                 recordOffset = record.offset.toString()

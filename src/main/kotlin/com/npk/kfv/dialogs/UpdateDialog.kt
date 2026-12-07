@@ -82,7 +82,7 @@ private class UpdatePanel : JPanel(GridBagLayout()), View<UpdateViewModel> {
             checkProgress.value = if (result.isSuccess) 100 else 0
 
             result
-                .onSuccess { (code, tag, uri) ->
+                .onSuccess { [code, tag, uri] ->
                     when (code) {
                         200 -> checkStatus.success(ApplicationMessages["updateDialog.success"])
                         201 if (uri != null) -> {

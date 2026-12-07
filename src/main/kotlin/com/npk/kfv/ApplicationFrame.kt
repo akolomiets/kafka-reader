@@ -185,7 +185,7 @@ class ApplicationFrame : JFrame("$APPLICATION_NAME - $APPLICATION_VERSION") {
 
     private fun onAddNew(event: ActionEvent) {
         val model = BrokersManagerViewModel(configBrokers)
-        val (index) = model.addNewConnection()
+        val [index] = model.addNewConnection()
         BrokersManagerDialog(this, model, index).run {
             setLocationRelativeTo(this@ApplicationFrame)
             pack()

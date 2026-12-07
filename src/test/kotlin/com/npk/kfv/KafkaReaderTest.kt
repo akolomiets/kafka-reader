@@ -54,7 +54,7 @@ internal class KafkaReaderTest {
                     Thread.sleep(Duration.ofSeconds(1))
 
                     val type = random { from(testValueGenerator.keys) }
-                    val (topic, valueGenerator) = requireNotNull(testValueGenerator[type])
+                    val [topic, valueGenerator] = requireNotNull(testValueGenerator[type])
                     @Suppress("UNCHECKED_CAST")
                     sendTestRecord(embeddedKafkaBroker, type as Class<Any>, topic, random(valueGenerator)).get()
                 } catch (_: InterruptedException) {

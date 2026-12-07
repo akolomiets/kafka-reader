@@ -454,7 +454,7 @@ class BrokersManagerDialog(owner: Window, override val viewModel: BrokersManager
     //region Actions
 
     private fun onAddNewActionPerformed(event: ActionEvent) {
-        val (index, name) = viewModel.addNewConnection()
+        val [index, name] = viewModel.addNewConnection()
         (kafkaBrokersTree.model as DefaultTreeModel).let { treeModel ->
             val rootNode = treeModel.root as DefaultMutableTreeNode
             treeModel.insertNodeInto(DefaultMutableTreeNode(name, false), rootNode, rootNode.childCount)
@@ -480,7 +480,7 @@ class BrokersManagerDialog(owner: Window, override val viewModel: BrokersManager
     }
 
     private fun onDuplicateActionPerformed(event: ActionEvent) {
-        val (index, name) = viewModel.duplicateConnection()
+        val [index, name] = viewModel.duplicateConnection()
         (kafkaBrokersTree.model as DefaultTreeModel).let { treeModel ->
             val rootNode = treeModel.root as DefaultMutableTreeNode
             treeModel.insertNodeInto(DefaultMutableTreeNode(name, false), rootNode, rootNode.childCount)
@@ -494,12 +494,12 @@ class BrokersManagerDialog(owner: Window, override val viewModel: BrokersManager
 
         val state = fileChooser.showOpenDialog(SwingUtilities.windowForComponent(this))
         if (state == JFileChooser.APPROVE_OPTION) {
-            runCatching {
+            val _ = runCatching {
                 val selectedFilePath = fileChooser.selectedFile.toPath()
                 if (Files.notExists(selectedFilePath)) {
                     JOptionPane.showMessageDialog(SwingUtilities.windowForComponent(this), "Selected file '$selectedFilePath' not found", "Error", JOptionPane.ERROR_MESSAGE)
                 } else {
-                    val (index, name) = viewModel.importFromFile(selectedFilePath)
+                    val [index, name] = viewModel.importFromFile(selectedFilePath)
                     (kafkaBrokersTree.model as DefaultTreeModel).let { treeModel ->
                         val rootNode = treeModel.root as DefaultMutableTreeNode
                         treeModel.insertNodeInto(DefaultMutableTreeNode(name, false), rootNode, rootNode.childCount)
@@ -527,7 +527,7 @@ class BrokersManagerDialog(owner: Window, override val viewModel: BrokersManager
 
     private fun onOkActionPerformed(event: ActionEvent) {
         viewModel.saveBrokers { result ->
-            result.getOrThrow()
+            val _ = result.getOrThrow()
             EventService.Default.fire(ConfigBrokersUpdatedEvent())
             ApplicationPrefs.brokersWindowBounds = bounds
             dispose()

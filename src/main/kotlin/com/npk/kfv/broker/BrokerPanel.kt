@@ -359,10 +359,10 @@ class BrokerPanel(override val viewModel: BrokerPanelViewModel) : JSplitPane(JSp
                             }
 
                             val treeNode = SimpleMutableTreeNode(RootTreeNode.Topics)
-                            topicDescriptions.forEach { (topic) -> treeNode.add(SimpleMutableTreeNode(topic, false)) }
+                            topicDescriptions.forEach { [topic] -> treeNode.add(SimpleMutableTreeNode(topic, false)) }
                             rootNode.insert(treeNode, 0)
 
-                            val topics = topicDescriptions.map { (topic) -> topic }
+                            val topics = topicDescriptions.map { [topic] -> topic }
                             viewModel.consumerViewModel.updateTopics(topics)
                             viewModel.producerViewModel.updateTopics(topics)
                             viewModel.topicsFilterTableViewModel.tableModel.tableData = topicDescriptions

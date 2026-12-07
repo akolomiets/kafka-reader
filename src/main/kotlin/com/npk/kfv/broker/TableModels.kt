@@ -375,7 +375,7 @@ class ConsumerGroupDetailsTableModel : AbstractTableModel(), HasTableColumnWidth
         }
 
     val topicNames: Set<String>
-        get() = selectedGroupTableData.mapTo(mutableSetOf()) { (topic) -> topic.topic() }
+        get() = selectedGroupTableData.mapTo(mutableSetOf()) { [topic] -> topic.topic() }
 
     override fun getRowCount(): Int = selectedGroupTableData.size
 

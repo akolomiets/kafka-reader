@@ -74,12 +74,12 @@ object KafkaService {
             val earliestSpec = OffsetSpec.earliest()
             val latestSpec = OffsetSpec.latest()
 
-            val (startPartitionOffsets, endPartitionOffsets) = topicDescriptions.asSequence()
-                .flatMap { (topicName, topicDescription) ->
+            val [startPartitionOffsets, endPartitionOffsets] = topicDescriptions.asSequence()
+                .flatMap { [topicName, topicDescription] ->
                     topicDescription.partitions().map { TopicPartition(topicName, it.partition()) }
                 }
                 .fold(Tuples.of(mutableMapOf<TopicPartition, OffsetSpec>(), mutableMapOf<TopicPartition, OffsetSpec>())) { acc, topicPartition ->
-                    acc.also { (earliestOffsets, latestOffsets) ->
+                    acc.also { [earliestOffsets, latestOffsets] ->
                         earliestOffsets[topicPartition] = earliestSpec
                         latestOffsets[topicPartition] = latestSpec
                     }
@@ -92,7 +92,7 @@ object KafkaService {
             val startOffsets = startPartitionOffsetsFuture.get()
             val endOffsets = endPartitionOffsetsFuture.get()
 
-            topicDescriptions.map { (topicName, topicDescription) ->
+            topicDescriptions.map { [topicName, topicDescription] ->
                 val topicPartitionDesc = topicDescription.partitions().map {
                     val topicPartition = TopicPartition(topicName, it.partition())
 
@@ -148,7 +148,7 @@ object KafkaService {
             val groupSpec = groups.associate { it.groupId() to offsetSpec }
 
             client.listConsumerGroupOffsets(groupSpec).all().get()
-                .map { (groupId, consumerGroupOffsets) ->
+                .map { [groupId, consumerGroupOffsets] ->
                     val groupListing = groups.first { it.groupId() == groupId }
                     GroupDesc(
                         name = groupId,
@@ -187,13 +187,13 @@ object KafkaService {
             val latestSpec = OffsetSpec.latest()
 
             val topicPartitionOffsets = client.describeTopics(listOf(topic)).allTopicNames().get()
-                .flatMap { (topicName, topicDescription) ->
+                .flatMap { [topicName, topicDescription] ->
                     topicDescription.partitions().map { TopicPartition(topicName, it.partition()) }
                 }
                 .associateWith { latestSpec }
 
             val topicRecordsToDelete = client.listOffsets(topicPartitionOffsets).all().get()
-                .mapValues { (_, topicPartitionOffsets) -> RecordsToDelete.beforeOffset(topicPartitionOffsets.offset()) }
+                .mapValues { [_, topicPartitionOffsets] -> RecordsToDelete.beforeOffset(topicPartitionOffsets.offset()) }
 
             client.deleteRecords(topicRecordsToDelete).all().get()
         }
@@ -210,13 +210,13 @@ object KafkaService {
 
         AdminClient.create(properties).use { client ->
             val topicPartitionOffsets = client.describeTopics(listOf(topic)).allTopicNames().get()
-                .flatMap { (topicName, topicDescription) ->
+                .flatMap { [topicName, topicDescription] ->
                     topicDescription.partitions().map { TopicPartition(topicName, it.partition()) }
                 }
                 .associateWith { offsetSpec }
 
             val offsets = client.listOffsets(topicPartitionOffsets).all().get()
-                .mapValues { (_, topicPartitionOffsets) -> OffsetAndMetadata(topicPartitionOffsets.offset()) }
+                .mapValues { [_, topicPartitionOffsets] -> OffsetAndMetadata(topicPartitionOffsets.offset()) }
 
             client.alterConsumerGroupOffsets(group, offsets).all().get()
         }

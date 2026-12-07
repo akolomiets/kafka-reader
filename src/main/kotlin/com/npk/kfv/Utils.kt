@@ -93,7 +93,7 @@ object Tuples {
     fun <T1, T2, T3, T4> of(t1: T1, t2: T2, t3: T3, t4: T4) = Tuple4<T1, T2, T3, T4>(arrayOf(t1, t2, t3, t4))
 
     @JvmInline
-    @Suppress("UNCHECKED_CAST")
+    @Suppress("UNCHECKED_CAST", "ArrayInDataClass")
     value class Tuple2<T1, T2>(private val values: Array<Any?>) {
         val t1: T1 get() = values[0] as T1
         val t2: T2 get() = values[1] as T2
@@ -105,7 +105,7 @@ object Tuples {
     }
 
     @JvmInline
-    @Suppress("UNCHECKED_CAST")
+    @Suppress("UNCHECKED_CAST", "ArrayInDataClass")
     value class Tuple3<T1, T2, T3>(private val values: Array<Any?>) {
         val t1: T1 get() = values[0] as T1
         val t2: T2 get() = values[1] as T2
@@ -119,7 +119,7 @@ object Tuples {
     }
 
     @JvmInline
-    @Suppress("UNCHECKED_CAST")
+    @Suppress("UNCHECKED_CAST", "ArrayInDataClass")
     value class Tuple4<T1, T2, T3, T4>(private val values: Array<Any?>) {
         val t1: T1 get() = values[0] as T1
         val t2: T2 get() = values[1] as T2
@@ -144,7 +144,7 @@ object FlexPropertiesSupport {
                 properties.load(reader)
                 properties.asSequence()
                     .map { it.key.toString() to it.value.toString() }
-                    .filter { (key) -> key in KafkaService.allPropertyNames }
+                    .filter { [key] -> key in KafkaService.allPropertyNames }
                     .toMap()
             }
         }

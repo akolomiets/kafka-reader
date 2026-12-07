@@ -380,7 +380,7 @@ class BrokersManagerViewModel(configBrokers: List<ConfigBroker>) : ViewModel() {
         propBootstrapServers = properties.getOrDefault(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, "")
 
         propSASLMechanism = properties.getOrDefault(SaslConfigs.SASL_MECHANISM, SecurityProtocol.PLAIN.name)
-        val (username, password) = "username\\s*?=\\s*?'(?<username>.*?)'\\s*?password\\s*?=\\s*?'(?<password>.*?)'"
+        val [username, password] = "username\\s*?=\\s*?'(?<username>.*?)'\\s*?password\\s*?=\\s*?'(?<password>.*?)'"
             .toRegex()
             .find(properties.getOrDefault(SaslConfigs.SASL_JAAS_CONFIG, ""))
             ?.groups

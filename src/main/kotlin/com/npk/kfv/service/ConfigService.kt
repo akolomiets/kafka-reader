@@ -64,7 +64,7 @@ object ConfigService {
 
     fun loadConfigBrokers(): List<ConfigBroker> = synchronized {
         buildList {
-            listAllConfigFiles().forEach { (path, id) ->
+            listAllConfigFiles().forEach { [path, id] ->
                 if (size > ApplicationPrefs.brokersMaxCount) {
                     logger.log(Level.WARNING, "The number of brokers exceeds the maximum. Take the first ${ApplicationPrefs.brokersMaxCount}")
                     return@forEach
@@ -144,7 +144,7 @@ object ConfigService {
     }
 
     fun saveConfigBrokers(brokers: List<ConfigBroker>): Unit = synchronized {
-        listAllConfigFiles().forEach { (path, id) ->
+        listAllConfigFiles().forEach { [path, id] ->
             if (brokers.none { it.id == id }) {
                 logger.log(Level.INFO, "Drop config file '$path'")
                 Files.move(path, path.toAbsolutePath().parent.resolve("drop.$id.txt"), StandardCopyOption.REPLACE_EXISTING)

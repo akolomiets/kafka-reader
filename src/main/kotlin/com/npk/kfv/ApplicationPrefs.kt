@@ -149,7 +149,7 @@ object ApplicationPrefs {
 
     private fun Preferences.setBounds(key: String, bounds: java.awt.Rectangle?) {
         if (bounds != null) {
-            runCatching {
+            val _ = runCatching {
                 val bos = ByteArrayOutputStream()
                 ObjectOutputStream(bos).use { oos -> oos.writeObject(bounds) }
                 putByteArray(key, bos.toByteArray())
